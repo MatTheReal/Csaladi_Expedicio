@@ -31,9 +31,16 @@ jobs:
 
       - name: Capacitor einrichten & Android-Projekt bauen
         run: |
-          npm install @capacitor/core @capacitor/cli @capacitor/android --no-save --legacy-peer-deps
-          npx cap init "Csaladi Expedicio" "com.matthereal.csaladiexpedicio" --web-dir=dist || true
-          npx cap add android || true
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 --no-save --legacy-peer-deps
+          rm -f capacitor.config.ts capacitor.config.mts capacitor.config.cts
+          cat << 'EOF' > capacitor.config.json
+          {
+            "appId": "com.matthereal.csaladiexpedicio",
+            "appName": "Csaladi Expedicio",
+            "webDir": "dist"
+          }
+          EOF
+          npx cap add android
           npx cap sync android
 
       - name: Debug-APK kompilieren

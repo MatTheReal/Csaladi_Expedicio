@@ -26,12 +26,12 @@ jobs:
 
       - name: Abhängigkeiten installieren & Web-Build erstellen
         run: |
-          npm install
+          npm install --legacy-peer-deps
           npm run build
 
       - name: Capacitor einrichten & Android-Projekt bauen
         run: |
-          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npm install @capacitor/core @capacitor/cli @capacitor/android --no-save --legacy-peer-deps
           npx cap init "Csaladi Expedicio" "com.matthereal.csaladiexpedicio" --web-dir=dist || true
           npx cap add android || true
           npx cap sync android
